@@ -1,3 +1,29 @@
+// 阅读进度条
+function initReadProgress() {
+  const bar = document.getElementById('readProgress');
+  const content = document.getElementById('markdown-container');
+  if (!bar || !content) return;
+
+  function updateProgress() {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const ratio = maxScroll > 0 ? doc.scrollTop / maxScroll : 0;
+    bar.style.width = (ratio * 100).toFixed(2) + '%';
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // 监听markdown渲染、图片加载变化
+  if (window.MutationObserver) {
+    const observer = new MutationObserver(updateProgress);
+    observer.observe(content, { childList: true, subtree: true });
+  }
+}
+// 等DOM加载完成再初始化
+document.addEventListener('DOMContentLoaded', initReadProgress);
+
 // ============================白天/夜晚 模式切换============================
 document.addEventListener('DOMContentLoaded', function () {
     const body = document.body;
@@ -77,7 +103,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     })
 }); // DOMContentLoaded 闭合
-
 // ============================ 响应式导航 ============================
 const navContainer = document.getElementById('nav-container');
 function openwindow() {
@@ -103,7 +128,6 @@ window.addEventListener('resize', function() {
         navContainer.classList.remove('show');
     }
 });
-
 // ============================阅读Markdown 文件============================
 const mdFiles = [
     'friendlylinks',
