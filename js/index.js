@@ -234,7 +234,7 @@ async function loadMarkdownFile(slug) {
     updateUrlWithFile(slug); // ✅ 传给url更新的是纯净slug，不带.md
     setActiveFileItem(slug);
     try {
-        const response = await fetch(`./markdown/${filename}`);
+        const response = await fetch(`./markdown/NotesMD/${filename}`);
         if (!response.ok) {
             throw new Error(`文件加载失败: ${response.status}`);
         }
