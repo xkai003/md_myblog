@@ -406,9 +406,9 @@
 
         const html = DOMPurify.sanitize(marked.parse(md));
         articleBox.innerHTML =
-          '<div class="article-head"><h1></h1><div class="article-meta"></div></div>' +
+          '<div class="article-head"><div class="article-meta"></div></div>' +
           '<div class="markdown-body"></div>';
-        articleBox.querySelector('h1').textContent = item.title || '未命名随记';
+        // articleBox.querySelector('h1').textContent = item.title || '未命名随记';
         articleBox.querySelector('.article-meta').textContent = item.date ? '📅 ' + item.date : '';
         articleBox.querySelector('.markdown-body').innerHTML = html;
 
