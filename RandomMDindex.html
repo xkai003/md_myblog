@@ -390,7 +390,7 @@
       if (typeof closeImage === 'function') closeImage();
       setActiveFile(index);
       // headerTitle.textContent = item.title || '随记';
-      // document.title = (item.title || '随记') + ' · 茂凯的博客';
+      document.title = (item.title || '随记') + ' · 茂凯的博客';
       articleBox.innerHTML = '<div class="loading">加载中…</div>';
       tocBox.innerHTML = '<div class="toc-empty">加载中…</div>';
       window.scrollTo({ top: 0 });
@@ -406,9 +406,9 @@
 
         const html = DOMPurify.sanitize(marked.parse(md));
         articleBox.innerHTML =
-          '<div class="article-head"><div class="article-meta"></div></div>' +
-          '<div class="markdown-body"><h1></h1></div>';
-        articleBox.querySelector('h1').textContent = item.title || '未命名随记';
+          '<div class="article-head"><h1><h1/><div class="article-meta"></div></div>' +
+          '<div class="markdown-body"></div>';
+        articleBox.querySelector('h1').textContent = item.title ;
         articleBox.querySelector('.article-meta').textContent = item.date ? '📅 ' + item.date : '';
         articleBox.querySelector('.markdown-body').innerHTML = html;
 
