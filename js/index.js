@@ -137,7 +137,8 @@ const mdFiles = [
     'vue2operation',
     'Computer_Level1',
     'GistDataEditor',
-    '拼多多运营笔记'
+    '拼多多运营笔记',
+    'Blogwebsitemanual'
 ];
 const DEFAULT_FILE = mdFiles[0]+'.md' || '';
 
